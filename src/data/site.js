@@ -6,7 +6,7 @@ export const site = {
   email: 'hello@example.com',
   github: 'github.com/yourname',
   domain: 'blog.example.com',
-  intro: '前端开发者 / 独立折腾玩家。在这里记录技术笔记、项目心得，和生活里的小发现。',
+  intro: '后端开发者 / 独立折腾玩家。在这里记录技术笔记、项目心得，和生活里的小发现。',
   bio: '白天写代码，晚上折腾服务器和像素画。相信好的作品是把复杂留给自己、把简单留给用户。这个博客记录我的学习笔记与项目实践，如果恰好对你有帮助，那就太好了。',
   tags: ['Vue3', 'TypeScript', 'Docker', '像素画']
 }
