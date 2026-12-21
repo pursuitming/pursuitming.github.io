@@ -1,7 +1,7 @@
 ---
 title: CSS 也能画像素画：box-shadow 与 SVG 的取舍
 date: 2026-10-30
-tags: [前端, 像素风]
+tags: [设计, 像素风]
 excerpt: 对比 box-shadow、内联 SVG 和 Canvas 三种像素画实现方式，聊聊它们在清晰度与体积上的表现。
 read: 7
 seed: 47
