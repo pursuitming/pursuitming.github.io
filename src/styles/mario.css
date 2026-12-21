@@ -1,0 +1,94 @@
+/* ============ Mario coin block stage ============ */
+.mario-stage {
+  margin-top: 40px; position: relative; overflow: hidden; cursor: pointer;
+  padding: 0; display: flex; flex-direction: column;
+  background: linear-gradient(to bottom, var(--sky-1), var(--sky-2));
+  min-height: 248px; user-select: none; -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.mario-stage:active { transform: translateY(2px); box-shadow: 0 3px 0 var(--border); }
+.mario-stage:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.mario-hud {
+  position: absolute; top: 14px; left: 18px; right: 18px; z-index: 2;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.mario-hud-item {
+  display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 8px;
+  background: var(--bg-card); border: 2px solid var(--accent-ink); border-radius: 10px;
+  box-shadow: 0 3px 0 var(--accent-ink);
+  font-family: 'VT323', monospace; font-size: 24px; line-height: 1; color: var(--text-primary);
+}
+.hud-coin svg { width: 18px; height: 18px; display: block; }
+.mario-hint {
+  font-family: 'Silkscreen', monospace; font-size: 9px; letter-spacing: .14em;
+  color: var(--accent-hover); background: var(--bg-card);
+  border: 2px solid var(--border); border-radius: 8px; padding: 5px 10px;
+  box-shadow: 0 3px 0 var(--border); animation: blink 1.8s steps(2) infinite;
+}
+[data-theme="night"] .mario-hint { color: var(--accent-bright); }
+
+.mario-playfield {
+  position: relative; flex: 1; min-height: 210px;
+  display: flex; align-items: flex-end; justify-content: center;
+  padding-bottom: 70px;
+}
+.mario-char {
+  position: absolute; left: 0; bottom: 0; width: 30px; height: 39px; margin-left: -15px;
+  z-index: 3; pointer-events: none; will-change: transform;
+}
+.mario-char-sprite { width: 100%; height: 100%; transform-origin: center; }
+.mario-char-sprite svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 2px 0 rgba(0, 0, 0, .18)); }
+.mario-char-sprite.flip { transform: scaleX(-1); }
+.mario-block-wrap { position: relative; }
+.mario-block { display: block; filter: drop-shadow(0 3px 0 rgba(0, 0, 0, .22)); }
+.mario-block svg { display: block; width: 54px; height: 54px; }
+.mario-block.bump { animation: block-bump .44s ease-out both; }
+
+.mario-coin {
+  position: absolute; left: 50%; bottom: 44px; margin-left: -17px;
+  width: 34px; height: 34px; pointer-events: none;
+  animation: coin-pop .88s ease-out both;
+}
+.mario-coin svg { width: 100%; height: 100%; display: block; }
+
+.mario-score {
+  position: absolute; left: calc(100% + 10px); top: -6px;
+  font-family: 'VT323', monospace; font-size: 26px; line-height: 1; white-space: nowrap;
+  color: #FFF6DC; text-shadow: 2px 2px 0 #8A4F16;
+  animation: score-float .9s ease-out both; pointer-events: none;
+}
+
+.mario-ground {
+  height: 34px; flex: none; border-top: 3px solid #5A3410;
+  background-color: #8A4F26;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='16' shape-rendering='crispEdges'%3E%3Crect width='32' height='16' fill='%238A4F26'/%3E%3Crect x='1' y='1' width='14' height='6' fill='%23D08A4A'/%3E%3Crect x='17' y='1' width='14' height='6' fill='%23D08A4A'/%3E%3Crect x='1' y='9' width='6' height='6' fill='%23D08A4A'/%3E%3Crect x='9' y='9' width='14' height='6' fill='%23D08A4A'/%3E%3Crect x='25' y='9' width='6' height='6' fill='%23D08A4A'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+@keyframes block-bump {
+  0%, 100% { transform: translateY(0); }
+  35% { transform: translateY(-13px); }
+  65% { transform: translateY(0); }
+}
+@keyframes coin-pop {
+  0% { transform: translateY(20px) scaleX(1); opacity: 0; }
+  12% { transform: translateY(6px) scaleX(1); opacity: 1; }
+  26% { transform: translateY(-18px) scaleX(.25); opacity: 1; }
+  40% { transform: translateY(-38px) scaleX(1); opacity: 1; }
+  54% { transform: translateY(-52px) scaleX(.25); opacity: 1; }
+  68% { transform: translateY(-64px) scaleX(1); opacity: 1; }
+  86% { transform: translateY(-76px) scaleX(1); opacity: 0; }
+  100% { transform: translateY(-82px) scaleX(1); opacity: 0; }
+}
+@keyframes score-float {
+  0% { transform: translate(0, 8px); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translate(12px, -36px); opacity: 0; }
+}
+
+@media (max-width: 640px) {
+  .mario-stage { min-height: 224px; }
+  .mario-playfield { min-height: 186px; padding-bottom: 66px; }
+  .mario-hint { display: none; }
+}

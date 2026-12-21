@@ -1,0 +1,20 @@
+{$SITE_ADDRESS::80} {
+	root * /srv
+	encode zstd gzip
+	try_files {path} /index.html
+	file_server
+
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options SAMEORIGIN
+		Referrer-Policy strict-origin-when-cross-origin
+	}
+
+	header Cache-Control "no-cache"
+
+	@assets path /assets/* /fonts/* /icons/*
+	header @assets Cache-Control "public, max-age=31536000, immutable"
+
+	@long path /favicon.svg /robots.txt
+	header @long Cache-Control "public, max-age=86400"
+}
