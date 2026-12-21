@@ -1,7 +1,7 @@
 export const site = {
   name: '像素小站',
   en: 'PIXELBLOG',
-  author: 'Pixel',
+  author: 'PursuitM',
   role: 'developer & pixel lover',
   email: 'hello@example.com',
   github: 'github.com/yourname',
