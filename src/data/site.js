@@ -8,7 +8,7 @@ export const site = {
   domain: 'blog.example.com',
   intro: '后端开发者 / 独立折腾玩家。在这里记录技术笔记、项目心得，和生活里的小发现。',
   bio: '白天写代码，晚上折腾服务器和像素画。相信好的作品是把复杂留给自己、把简单留给用户。这个博客记录我的学习笔记与项目实践，如果恰好对你有帮助，那就太好了。',
-  tags: ['Vue3', 'TypeScript', 'Docker', '像素画']
+  tags: ['AI', '后端', 'Docker', '像素画']
 }
 
 export const projects = [
@@ -28,10 +28,12 @@ export const friends = [
 ]
 
 export const skills = [
-  { name: 'Vue / 前端工程化', level: 9 },
-  { name: 'Node.js / 后端', level: 7 },
-  { name: 'Docker / 服务器运维', level: 6 },
-  { name: 'UI 设计 / 像素画', level: 7 }
+  { name: 'AI 应用 / 大模型工程化', level: 9 },
+  { name: '后端开发 / 服务端架构', level: 8 },
+  { name: '数据库 / 缓存', level: 7 },
+  { name: 'Docker / 服务器运维', level: 7 },
+  { name: '像素画 / UI 设计', level: 5 },
+  { name: '前端基础 / 页面开发', level: 4 }
 ]
 
 export const timeline = [
