@@ -11,9 +11,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'icons/*.png', 'fonts/*.woff2'],
       manifest: {
-        name: '像素小站 | PIXELBLOG',
-        short_name: '像素小站',
-        description: '像素小站 - 记录技术笔记、项目实践与生活小发现',
+        name: 'PursuitM 的博客 | PIXELBLOG',
+        short_name: 'PursuitM',
+        description: 'PursuitM 的博客 - 记录 AI、后端与服务端实践',
         theme_color: '#4F8A45',
         background_color: '#F5F0E8',
         display: 'standalone',

@@ -8,7 +8,7 @@ const bars = (level) => Array.from({ length: 10 }, (_, i) => i < level)
 
 <template>
   <section class="page">
-    <PageHead en="ABOUT" title="关于我" desc="一个喜欢折腾像素风的小小开发者。" :seed="8" variant="meadow" />
+    <PageHead en="ABOUT" title="关于我" desc="后端开发者，喜欢折腾 AI、服务端和像素画。" :seed="8" variant="meadow" />
     <div class="about-grid">
       <div class="card profile-card">
         <div class="profile-avatar" v-html="pixelAvatar(6)"></div>
@@ -19,9 +19,9 @@ const bars = (level) => Array.from({ length: 10 }, (_, i) => i < level)
         </div>
         <p class="bio">{{ site.bio }}</p>
         <div class="profile-contact">
-          <a :href="'mailto:' + site.email"><span v-html="icon('mail', 15)"></span> {{ site.email }}</a>
-          <a href="#"><span v-html="icon('star', 15)"></span> {{ site.github }}</a>
-          <a href="#"><span v-html="icon('arrow', 15)"></span> {{ site.domain }}</a>
+          <a v-if="site.email" :href="'mailto:' + site.email"><span v-html="icon('mail', 15)"></span> {{ site.email }}</a>
+          <a :href="'https://' + site.github" target="_blank" rel="noopener"><span v-html="icon('star', 15)"></span> {{ site.github }}</a>
+          <a :href="'https://' + site.domain" target="_blank" rel="noopener"><span v-html="icon('arrow', 15)"></span> {{ site.domain }}</a>
         </div>
       </div>
       <div class="about-main">

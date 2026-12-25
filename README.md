@@ -1,4 +1,4 @@
-# 像素小站 | PIXELBLOG
+# PursuitM 的博客 | PIXELBLOG
 
 Vue 3 + Vite 的像素风个人博客：四套主题（草地 / 海洋 / 日落 / 夜晚）、PWA、站内搜索、纯前端工具集，Docker + Caddy 一键部署。
 

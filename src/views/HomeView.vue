@@ -116,7 +116,7 @@ onBeforeUnmount(() => clearTimeout(timer))
         <div class="card quote-card">
           <div class="qmark">“</div>
           <p>像素不只是风格，它提醒我们用更少的元素，把重要的事讲清楚。</p>
-          <div class="who">— 来自小站的一句话</div>
+          <div class="who">— PursuitM</div>
         </div>
       </div>
     </div>
